@@ -1,0 +1,5 @@
+chmod +x phpDocumentor.phar
+php phpDocumentor.phar run -d . -t docs/api
+
+run PHP server
+php -S localhost:8000 router.php

@@ -1,0 +1,28 @@
+# EventHub - Apache Configuration
+# Handles 404 errors and URL routing
+
+# Enable RewriteEngine
+RewriteEngine On
+
+# Set the base directory - adjust to your installation path
+RewriteBase /ZWA_SEM/
+
+# Don't rewrite existing files or directories
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Rewrite all other non-existent requests to 404.php
+RewriteRule ^(.*)$ 404.php [L]
+
+# Custom error document
+ErrorDocument 404 /ZWA_SEM/404.php
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect data directory - deny access to JSON files
+<FilesMatch "\.json$">
+    Require all denied
+</FilesMatch>
+
